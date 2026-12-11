@@ -2,15 +2,25 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="dark"><title>WAV Converter</title>
+<meta name="color-scheme" content="light"><title>WAV Converter</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#131210;color:#f8f2e9;font:1rem/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,640px);padding:clamp(0px,3vw,24px)}.eyebrow{font:700 .76rem ui-monospace,monospace;letter-spacing:.13em;color:#ffaf70}h1{font-size:clamp(2.5rem,9vw,4.6rem);line-height:1;margin:.25em 0;letter-spacing:-.06em}.lede,.note,small,#status{color:#d8cdc0}.lede{margin-bottom:1.55rem}section{border:1px solid #675040;background:#211b16;border-radius:20px;padding:clamp(16px,5vw,28px)}.drop{display:block;text-align:center;border:1px dashed #aa7653;border-radius:13px;padding:1.5rem .5rem;font-weight:700;cursor:pointer}.drop small{display:block;font-weight:400;margin-top:.4rem}.drop.over,.drop:hover{background:#45301e}input{width:100%;margin:12px 0;color:#e8ddd0}input::file-selector-button,button,select,#download{font:inherit;padding:.6rem .8rem;border-radius:8px}input::file-selector-button,select{background:#34291f;color:#fff4ea;border:1px solid #967b66}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:8px}.controls label{display:block;margin-bottom:.3rem}.controls div{flex:1;min-width:190px}select{width:100%}button,#download{font-weight:750;color:#211307;background:#ffab69;border:1px solid transparent;cursor:pointer}button:disabled{opacity:.55;cursor:default}#download:not([hidden]){display:inline-block}#status{overflow-wrap:anywhere;min-height:1.5em;margin-bottom:.65em}.note{font-size:.875rem}:focus-visible{outline:2px solid #fcbf85;outline-offset:3px}
+:root{color-scheme:light;--ink:#071f33;--muted:#415a6b;--blue:#00bfff;--green:#00c300;--pale:#e4f9ff;--line:#c8dee6;font-family:Mulish,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font-size:1rem;line-height:1.55}.shell{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+header{border-bottom:1px solid #e3eef1;background:#fff}.masthead{min-height:4.25rem;display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:-.02em}
+.mark{height:2.2rem;width:2.2rem;border-radius:.72rem;background:var(--blue);display:grid;place-items:center}.mark svg{width:1.35rem;height:1.35rem}
+main{padding-bottom:2.5rem}.hero{background:var(--pale);position:relative;overflow:hidden;padding:clamp(2.6rem,6.6vw,5.75rem) 0 clamp(3.75rem,8vw,7.3rem)}
+.hero::after,.hero::before{content:"";position:absolute;pointer-events:none;border-radius:50%;aspect-ratio:1}.hero::after{right:-8rem;top:-11rem;width:min(42vw,39rem);border:clamp(28px,6vw,90px) solid #00bfff28}.hero::before{right:12%;bottom:-9rem;width:min(30vw,22rem);background:#00c30018}.hero .shell{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:.55rem;font-size:.74rem;letter-spacing:.15em;font-weight:850;text-transform:uppercase;margin:0;color:#15516a}.eyebrow::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--green)}h1{font-size:clamp(2.55rem,7vw,5.3rem);line-height:1.04;letter-spacing:-.065em;margin:.55rem 0 .75rem;font-weight:800}.lede{margin:0;color:#294a5b;max-width:38ch;font-size:clamp(1rem,2.4vw,1.22rem)}
+.workspace{position:relative;margin-top:clamp(-3rem,-5vw,-1.7rem);max-width:53rem}.card{background:white;border:1px solid var(--line);border-radius:1.2rem;box-shadow:0 12px 36px #08385412;padding:clamp(1rem,4vw,2rem)}
+.drop{background:#f4fcff;display:block;text-align:center;border:1px dashed #4599b9;border-radius:.85rem;padding:1.4rem .8rem;font-weight:800;cursor:pointer;overflow-wrap:anywhere}.drop small{display:block;font-weight:500;color:var(--muted);margin-top:.25rem}.drop.over,.drop:hover{background:#d6f5ff}
+input{width:100%;margin:.65rem 0 1rem;color:var(--muted)}input::file-selector-button,button,select,#download{font:inherit;padding:.62rem .85rem;border-radius:.65rem}input::file-selector-button,select{background:white;color:var(--ink);border:1px solid #82a6b6}select{width:100%}.controls{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap}.controls div{flex:1;min-width:min(100%,13rem)}.controls label{display:block;font-weight:750;margin-bottom:.3rem}
+button,#download{font-weight:800;color:#062333;background:var(--blue);border:1px solid transparent;cursor:pointer;text-decoration:none}button:not(:disabled):hover,#download:hover{background:#71ddff}button:disabled{background:#dcebef;color:#355063;cursor:default}#download:not([hidden]){display:inline-block}#status{color:var(--muted);overflow-wrap:anywhere;min-height:1.55em;margin:.8rem 0 .4rem}.note{font-size:.875rem;color:var(--muted);margin:.95rem .25rem 0}.note+.note{margin-top:.35rem}a{color:#075378}:focus-visible{outline:2px solid #005678;outline-offset:3px}
+@media(max-width:35rem){.shell{width:calc(100% - 1.5rem)}.controls button{width:100%}}
 </style></head>
-<body><main>
-<p class="eyebrow">▂ ▄ ▇ ▄ ▂ &nbsp; OFFLINE AUDIO BENCH</p>
-<h1>WAV Converter</h1>
-<p class="lede">Turn audio into a standard PCM WAV file. No uploads, accounts or trackers.</p>
-<section aria-label="Audio converter">
+<body><header><div class="shell masthead"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-13v8m4-6v4"/></svg></span> Audio tools</div></header>
+<main><div class="hero"><div class="shell"><p class="eyebrow">Local audio utility</p><h1>WAV Converter</h1>
+<p class="lede">Convert audio for phone greetings, hold messages and more. Your files stay on your device.</p></div></div>
+<div class="shell workspace"><section class="card" aria-label="Audio converter">
 <label class="drop" id="drop" for="audio">Choose a file or drop it here
 <small>MP3, M4A, FLAC, OGG, OPUS, WebM or WAV · one file, up to 100 MB</small></label>
 <input id="audio" type="file" accept=".mp3,.m4a,.mp4,.flac,.ogg,.opus,.webm,.wav,.wave,audio/*,video/webm">
@@ -20,8 +30,8 @@
 <p id="status" role="status" aria-live="polite">Ready when you are.</p>
 <a id="download" hidden>Download WAV</a>
 </section>
-<p class="note">Output is 16-bit PCM. Input support depends on your browser. The original stays untouched.</p>
-</main>
+<p class="note">Output: 16-bit PCM. Input support depends on your browser. The original stays untouched.</p>
+<p class="note">Independent tool. Design inspired by <a href="https://www.cloud1.nl/">Cloud ÉÉN</a>.</p></div></main>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
