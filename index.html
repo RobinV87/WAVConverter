@@ -24,18 +24,17 @@ button,#download{font-weight:800;color:#062333;background:var(--blue);border:1px
 <label class="drop" id="drop" for="audio">Choose a file or drop it here
 <small>MP3, M4A, FLAC, OGG, OPUS, WebM or WAV · one file, up to 100 MB</small></label>
 <input id="audio" type="file" accept=".mp3,.m4a,.mp4,.flac,.ogg,.opus,.webm,.wav,.wave,audio/*,video/webm">
-<div class="controls"><div><label for="format">WAV output</label>
-<select id="format"><option value="44100">44.1 kHz · standard</option><option value="48000">48 kHz · video</option><option value="8000">8 kHz mono · voice systems</option></select></div>
+<div class="controls"><div><strong>WAV output</strong><div>8 kHz mono · voice systems</div></div>
 <button id="convert" disabled>Convert to WAV</button></div>
 <p id="status" role="status" aria-live="polite">Ready when you are.</p>
 <a id="download" hidden>Download WAV</a>
 </section>
-<p class="note">Output: 16-bit PCM. Input support depends on your browser. The original stays untouched.</p>
+<p class="note">Output: 8 kHz mono, 16-bit PCM. Input support depends on your browser. The original stays untouched.</p>
 <p class="note">Independent tool. Design inspired by <a href="https://www.cloud1.nl/">Cloud ÉÉN</a>.</p></div></main>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
-const input=byId('audio'),drop=byId('drop'),button=byId('convert'),format=byId('format'),status=byId('status'),download=byId('download');
+const input=byId('audio'),drop=byId('drop'),button=byId('convert'),status=byId('status'),download=byId('download');
 let file,url,busy=false;
 function clearOutput(){if(url)URL.revokeObjectURL(url);url=null;download.hidden=true;download.removeAttribute('href');}
 function pick(files){
@@ -50,13 +49,12 @@ input.addEventListener('change',()=>pick(input.files));
 for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();if(!busy)drop.classList.add('over');});
 drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
 drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(!busy){input.value='';pick(e.dataTransfer.files);}});
-format.addEventListener('change',()=>{clearOutput();if(file)status.textContent=file.name;});
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
 async function makeWav(audio, mono){
   const count=mono?1:audio.numberOfChannels;
   if(audio.numberOfChannels>2)throw new Error('Use a mono or stereo input.');
   const size=audio.length*count*2;
-  if(size>150000000)throw new Error('The decoded WAV would exceed 150 MB. Try a shorter clip or the voice preset.');
+  if(size>150000000)throw new Error('The decoded WAV would exceed 150 MB. Try a shorter clip.');
   const out=new ArrayBuffer(44+size),v=new DataView(out);
   function put(offset,s){for(let i=0;i<s.length;i++)v.setUint8(offset+i,s.charCodeAt(i));}
   put(0,'RIFF');v.setUint32(4,36+size,true);put(8,'WAVE');put(12,'fmt ');
@@ -76,14 +74,14 @@ async function makeWav(audio, mono){
 button.addEventListener('click',async()=>{
   if(!file||busy)return;
   clearOutput();
-  busy=input.disabled=format.disabled=button.disabled=true;
+  busy=input.disabled=button.disabled=true;
   try{
     status.textContent='Decoding audio…';
-    const rate=Number(format.value);
+    const rate=8000;
     const audio=await new OfflineAudioContext(2,1,rate).decodeAudioData(await file.arrayBuffer());
     status.textContent='Writing WAV…';
     await pause();
-    const wav=await makeWav(audio,rate===8000);
+    const wav=await makeWav(audio,true);
     url=URL.createObjectURL(wav);
     download.href=url;
     const base=file.name.replace(/\.[^.]+$/,'')||'converted';
@@ -91,6 +89,6 @@ button.addEventListener('click',async()=>{
     download.hidden=false;
     status.textContent='Done. '+(wav.size/1000000).toLocaleString(undefined,{maximumFractionDigits:2})+' MB · '+audio.sampleRate/1000+' kHz.';
   }catch(e){status.textContent=e instanceof DOMException?'This browser couldn’t decode that file. Try another format or browser.':'Couldn’t convert: '+e.message;}
-  finally{busy=input.disabled=format.disabled=false;button.disabled=!file;}
+  finally{busy=input.disabled=false;button.disabled=!file;}
 });
 </script></body></html>
